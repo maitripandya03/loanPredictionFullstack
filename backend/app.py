@@ -60,11 +60,13 @@ async def predict_loan(data: LoanInput):
 
     # Predict
     prediction = model.predict(scaled_data)[0]
-
+    print(f"Prediction: {prediction}") 
+    print(f"Scaled Data: {scaled_data}")
+    print(f"Probability: {model.predict_proba(scaled_data)}")
     # Probability
     probability = model.predict_proba(scaled_data)[0][1]
 
     # Final Result
     result = "Approved" if prediction == 1 else "Rejected"
 
-    return {"prediction": result, "approval_probability": round(float(probability), 2)}
+    return {"prediction": result, "approval_probability":float(probability)}
